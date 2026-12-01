@@ -5,11 +5,11 @@ endif::[]
 
 When your data is cataloged in Informatica Cloud Data Governance and Catalog (CDGC), use this topic to jump to the Exchange scanner setup. Step-by-step instructions are in the linked page.
 
-== Data scanners
+== Data Scanners
 
 * xref:adding-informatica-scanner.adoc[Add a scanner for Informatica CDGC]
 
-== Before you begin adding a scanner
+== Before You Begin Adding a Scanner
 
 Make sure you have the permission and access:
 
