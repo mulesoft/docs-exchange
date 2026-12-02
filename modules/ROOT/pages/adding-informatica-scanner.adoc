@@ -100,9 +100,9 @@ For more information, see the https://docs.informatica.com/[Informatica document
 |===
 |*Field* |*Value*
 |*Provider* |Select *Informatica*.
-|*Platform* |Select *Cloud Data Governance and Catalog*. [CONFIRM: platform label]
+|*Platform* |Select *Informatica CDGC*. 
 |*Service Type* |*Data* is selected by default. [CONFIRM: service type label and whether it's preselected]
-|*Authentication Method* |*Username and Password* is selected by default. [CONFIRM: authentication method label]
+|*Authentication Method* |*Username and Password* is selected by default. 
 |*Region* |Select the region where your IICS organization is hosted, such as *North America (NA pod)*.
 |*Username* |Enter the IICS username.
 |*Password* |Enter the IICS password.
