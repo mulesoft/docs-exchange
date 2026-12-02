@@ -1,0 +1,149 @@
+= Adding a Scanner for Informatica Cloud Data Governance and Catalog
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+
+Add a scanner to discover, import, and sync data services from Informatica Cloud Data Governance and Catalog (CDGC). You add the scanner in Exchange and view the imported data services in the enhanced MuleSoft experience from the *Data* catalog. Then you can govern the data services and use them in other applications.
+
+The Informatica CDGC scanner imports data services from the catalog sources that are registered in CDGC. 
+
+////
+It also gives agent lineage the metadata it needs to build lineage from agents to data.
+////
+
+When the scanner runs, it imports and normalizes this information from CDGC:
+
+* Dataset names, schemas, and owners
+* Classifications and regulatory tags, such as PII, PHI, confidential, GDPR, HIPAA, and PCI
+* Data quality scores and freshness metrics
+* Business glossary terms, classification rules, and asset-to-term associations, including field-level PII tags
+
+////
+[NOTE]
+====
+The Informatica CDGC scanner is part of the agent lineage capability in Agent Fabric. Informatica appears in the provider list only after your admin turns on the feature for your organization.
+====
+////
+
+== Before You Begin
+
+Make sure that you have:
+
+* An Informatica Intelligent Cloud Services (IICS) account with CDGC enabled and access to the catalog sources that you want to scan.
+* At least one CDGC catalog source, such as a Snowflake connection. The scanner imports the datasets, classifications, glossary terms, and quality metrics in the catalog source as data services.
+* The IICS username and password for the account that the scanner uses. The scanner authenticates against the pod for the region that you select, and then exchanges the credentials for a session token.
+* The region where your IICS organization is hosted:
++
+[%header,cols="1,1"]
+|===
+|*Region* |*Pod*
+|North America |NA
+|EMEA |EM
+|United Kingdom |UK
+|Asia Pacific and Japan |AP
+|Canada |NA
+|===
++
+[CONFIRM: remaining region names in the dropdown, and the pod behind each region]
+* A role on the IICS account that has the privileges in <<configure-privileges>>.
+
+[[configure-privileges]]
+== Configure Informatica Privileges
+
+If you're the Informatica admin who sets up the account for the scanner, use a Custom Admin role that can create and manage users and groups in CDGC. Use this role to create the scanner's service user or to hand off the account.
+
+Informatica has both privileges and permissions:
+
+* *Privileges* are rights at the feature level and the asset-type level, such as the Create, Read, Update, and Delete settings for each asset type. You bundle privileges into a role, and then assign the role to a user or group. This topic covers privileges.
+* *Permissions* control access to an individual object, such as a catalog source, project, or folder. This topic doesn't cover permissions.
+
+To create a user or group, a Custom Admin needs Read access to the User, Group, and Role assets. Without this access, Informatica can't populate the list of roles to assign, and the user or group isn't created.
+
+Grant these privileges to the Custom Admin role.
+
+[%header,cols="2,1,1,1,1"]
+|===
+|*Asset Type* |*Create* |*Read* |*Update* |*Delete*
+|Group |Yes |Yes |Yes |Yes
+|User |Yes |Yes |Yes |Yes
+|Role |No |Yes |No |No
+|===
+
+The Role asset needs only Read access because the admin assigns existing roles and doesn't create new ones.
+
+To grant the privileges:
+
+. Log in to the Informatica Administrator portal at `https://<pod>.informaticacloud.com/identity-service/home`. Replace `<pod>` with the pod for your region: `dm-us`, `dm-em`, `dm-uk`, `dm-ap`, or `dm-na`. 
+. Select the Custom Admin user or group.
+. Assign the role that has the privileges in the previous table. Make sure that the Role asset is set to Read.
+. Save your changes.
+
+For more information, see the https://docs.informatica.com/[Informatica documentation^]. [CONFIRM: link to the CDGC administration topic]
+
+== Add a Scanner for Informatica CDGC
+
+. Verify that you're in the business group where you want to add the scanner.
+. From the sidebar in Exchange, click *Scanners*.
+. Enter a name for the scanner.
+. From *Scanner Run Configuration*, complete these fields or options:
++
+[%header,cols="1,4"]
+|===
+|*Field/Option* |*Value*
+|*Run Schedule* |Select a frequency and time.
+|*Sync Review* |Select an option: *Ask to review* or *Auto-resolve*.
+|===
+
+. From *Connection Configuration*, complete these fields:
++
+[%header,cols="1,4"]
+|===
+|*Field* |*Value*
+|*Provider* |Select *Informatica*.
+|*Platform* |Select *Informatica CDGC*. 
+|*Service Type* |*Data* is selected by default. [CONFIRM: service type label and whether it's preselected]
+|*Authentication Method* |*Username and Password* is selected by default. 
+|*Region* |Select the region where your IICS organization is hosted, such as *North America (NA pod)*.
+|*Username* |Enter the IICS username.
+|*Password* |Enter the IICS password.
+|===
+
+. Click *Test Connection*.
++
+If the connection fails, review the *Connection Configuration* settings. Update the settings, and then test the connection again.
+. To send email notifications:
++
+.. Select *Advanced Settings* and turn on *Send Email Notifications*.
+.. Enter an email address.
+. Click *Add Scanner*.
+
+== View the Imported Data
+
+You add the Informatica CDGC scanner in Exchange, but you view the imported data in the enhanced MuleSoft experience from the *Data* catalog.
+
+To view the imported data:
+
+. In Exchange, click *enhanced MuleSoft experience* at the top of the page.
+. In *Portfolio*, open the *Data* catalog.
++
+After the scanner runs, the imported data services appear in this catalog.
+. To view the details of a data service, click its name.
++
+The details page has these tabs:
++
+* *Overview* shows the description and key details, such as the catalog source name, type, owner, and last updated time.
+* *Hierarchy* shows the contents of the catalog source as a tree of source, database, schema, table, and column. If CDGC classifies a column, the column shows a sensitivity label, such as *Sensitive PII*, *PII*, or *Medium*.
+
+== Troubleshooting
+
+If you can't create a user or group in Informatica, check these items in order:
+
+. The role grants Read access to the Role asset. This missing access is the most common cause of the problem. Without it, Informatica can't show the roles to assign to the new user or group.
+. The role grants Read access to the User and Group assets.
+. The role is assigned to the admin user or group. A role has no effect until it's assigned, even if it's set up correctly.
+
+== See Also
+
+* xref:informatica-scanners.adoc[]
+* xref:discovering-and-importing-external-agents.adoc[]
+* xref:managing-scanners.adoc[]
