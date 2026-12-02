@@ -3,7 +3,7 @@ ifndef::env-site,env-github[]
 include::_attributes.adoc[]
 endif::[]
 
-Add a scanner to discover, import, and sync data services from Informatica Cloud Data Governance and Catalog (CDGC). Then you can govern the data services and use them in other applications.
+Add a scanner to discover, import, and sync data services from Informatica Cloud Data Governance and Catalog (CDGC). You add the scanner in Exchange and view the imported data services in the enhanced MuleSoft experience from the *Data* catalog. Then you can govern the data services and use them in other applications.
 
 The Informatica CDGC scanner imports data services from the catalog sources that are registered in CDGC. 
 
@@ -73,7 +73,7 @@ The Role asset needs only Read access because the admin assigns existing roles a
 
 To grant the privileges:
 
-. Log in to the Informatica Administrator portal at `https://<pod>.informaticacloud.com/identity-service/home`. Replace `<pod>` with the pod for your region: `dm-us`, `dm-em`, `dm-uk`, `dm-ap`, or `dm-na`. [CONFIRM: pod-to-region mapping]
+. Log in to the Informatica Administrator portal at `https://<pod>.informaticacloud.com/identity-service/home`. Replace `<pod>` with the pod for your region: `dm-us`, `dm-em`, `dm-uk`, `dm-ap`, or `dm-na`. 
 . Select the Custom Admin user or group.
 . Assign the role that has the privileges in the previous table. Make sure that the Role asset is set to Read.
 . Save your changes.
@@ -82,36 +82,44 @@ For more information, see the https://docs.informatica.com/[Informatica document
 
 == Add a Scanner for Informatica CDGC
 
-. In the sidebar, under *Platform*, click *Providers*.
-. Click *Informatica*. [CONFIRM: control that opens the Connect to a Provider page]
-. On the *Connect to Provider* page, complete these fields.
+. Verify that you're in the business group where you want to add the scanner.
+. From the sidebar in Exchange, click *Scanners*.
+. Enter a name for the scanner.
+. From *Scanner Run Configuration*, complete these fields or options:
++
+[%header,cols="1,4"]
+|===
+|*Field/Option* |*Value*
+|*Run Schedule* |Select a frequency and time.
+|*Sync Review* |Select an option: *Ask to review* or *Auto-resolve*.
+|===
+
+. From *Connection Configuration*, complete these fields:
 +
 [%header,cols="1,4"]
 |===
 |*Field* |*Value*
+|*Provider* |Select *Informatica*.
+|*Platform* |Select *Cloud Data Governance and Catalog*. [CONFIRM: platform label]
+|*Service Type* |*Data* is selected by default. [CONFIRM: service type label and whether it's preselected]
+|*Authentication Method* |*Username and Password* is selected by default. [CONFIRM: authentication method label]
 |*Region* |Select the region where your IICS organization is hosted, such as *North America (NA pod)*.
 |*Username* |Enter the IICS username.
 |*Password* |Enter the IICS password.
 |===
+
 . Click *Test Connection*.
-. After the connection test succeeds, click *Continue*. [CONFIRM: behavior when the test fails]
-. On the *Connection Setup* page, complete these fields.
 +
-[%header,cols="1,4"]
-|===
-|*Field* |*Value*
-|*Connection Name* |Required. Enter a name for the connection.
-|*Description* |Optional. Enter a description.
-|*Frequency* |Select how often the scanner runs. The default is *Every 24 hours*.
-|*Time* |Select when the scanner runs. The default is *2 AM*.
-|===
+If the connection fails, review the *Connection Configuration* settings. Update the settings, and then test the connection again.
+. To send email notifications:
 +
-A message confirms that all discovered services are imported into the portfolio.
-. Click *Connect*.
+.. Select *Advanced Settings* and turn on *Send Email Notifications*.
+.. Enter an email address.
+. Click *Add Scanner*.
 
 == View the Imported Data
 
-You add the Informatica CDGC scanner in Exchange, but you view the imported data in the enhanced MuleSoft experience.
+You add the Informatica CDGC scanner in Exchange, but you view the imported data in the enhanced MuleSoft experience from the *Data* catalog.
 
 To view the imported data:
 
