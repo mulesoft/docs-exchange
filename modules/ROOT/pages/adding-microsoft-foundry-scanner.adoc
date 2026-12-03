@@ -106,7 +106,7 @@ Creating and assigning roles requires the Owner, User Access Administrator, or R
 
 === Verify the Index Name
 
-After a scan, check that the agent's metadata includes `extensions.foundry_iq[0].index_name`. If the field is missing, check the scanner log for a warning that names the Search service:
+After a scan, if you have a knowledge base in the agent, check that the agent's metadata includes `extensions.foundry_iq[0].index_name`. If the field is missing, check the scanner log for a warning that names the Search service:
 
 [%header,cols="2,3,3"]
 |===
