@@ -110,7 +110,7 @@ The scanner never imports vault references or credentials. The scanner imports o
 
 By default, the scanner discovers only sideloaded (custom) MCP servers. First-party servers, such as Work IQ, are also attached to Copilot Studio agents, so the xref:adding-microsoft-copilot-scanner.adoc[Microsoft Copilot Studio scanner] imports them. The default prevents the same server from appearing twice in Exchange.
 
-Optionally, you can change the scanner behavior through the API by using these settings:
+Optionally, you can change the scanner behavior through the API by using these settings. Editing the scanner in Exchange keeps the values you set through the API.
 
 [%header,cols="1,4"]
 |===
