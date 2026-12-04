@@ -17,7 +17,7 @@ The Microsoft 365 MCP scanner is in Preview, and it counts toward the service ca
 Before you add the scanner, make sure you have these accounts, permissions, and values so the scanner can access and list MCP servers:
 
 * Prerequisites:
-** A Microsoft tenant in the global (public) Microsoft cloud. US Government L4, US Government L5, and China clouds aren't supported.
+** A Microsoft tenant in the global (public) Microsoft cloud. US Government L4, US Government L5 (including DoD), and China clouds aren't supported.
 ** A Microsoft Agent 365 license for the tenant. Without the license, the scanner can't read the catalog.
 ** A Microsoft Entra app registration to generate the necessary credentials. The scanner supports client-credentials OAuth only.
 ** Exchange Administrator permission
