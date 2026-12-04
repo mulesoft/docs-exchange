@@ -122,11 +122,11 @@ Optionally, you can change the scanner behavior through the API by using these s
 |`serverIds` |Restricts discovery to specific catalog package IDs, separated by commas (for example, `T_abc`). Leave blank to discover every package that matches `packageTypes`.
 |===
 
-[IMPORTANT]
+[NOTE]
 ====
-Earlier versions of the scanner discovered both first-party and sideloaded servers by default. Existing connections that relied on this default no longer discover first-party servers. The next complete scan can remove the first-party assets that were previously imported.
+If you use the Copilot Studio MCP scanner for the same tenant, it skips the Agent 365 gateway servers only while this scanner has an active configuration for that tenant that includes `firstParty` servers and has no `serverIds` filter. If you add, pause, or remove this scanner, or remove `firstParty` from `packageTypes`, ownership of those servers moves to the other scanner. Servers the previous owner imported are removed on its next complete scan and imported again by the new owner.
 
-To keep first-party servers, set `packageTypes` to `firstParty,sideloaded`. Do this only if the Microsoft Copilot Studio scanner isn't enabled for the same inventory.
+A sideloaded server that is also attached to a Copilot Studio agent can still appear twice.
 ====
 
 == Scan Behavior
