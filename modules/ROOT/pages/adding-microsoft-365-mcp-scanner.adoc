@@ -119,7 +119,7 @@ Optionally, you can change the scanner behavior through the API by using these s
 |*Setting* |*Description*
 |`packageTypes` |Server types to discover, separated by commas: `firstParty`, `thirdParty`, `sideloaded`, or `all`. Matching isn't case-sensitive. The default is `firstParty,sideloaded`.
 |`transport` |Transport to use for the imported servers: `streamableHttp` (default) or `sse`.
-|`serverIds` |Restricts discovery to specific package IDs.
+|`serverIds` |Restricts discovery to specific catalog package IDs, separated by commas (for example, `T_abc`). Leave blank to discover every package that matches `packageTypes`.
 |===
 
 [IMPORTANT]
