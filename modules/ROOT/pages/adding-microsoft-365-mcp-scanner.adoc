@@ -104,7 +104,7 @@ For each MCP server it discovers, the scanner imports this information when the 
 * Blocked status
 * Last modified date of the catalog package
 
-The scanner never imports vault references or credentials. The scanner imports only endpoints that use HTTPS on the default port and a public host name, without embedded credentials or credential-like query parameters. It skips other endpoints and logs a warning.
+The scanner never imports vault references or credentials. The scanner imports only endpoints that use HTTPS on the default port and a public host name, without embedded credentials or credential-like query parameters. It doesn't import servers with any other kind of endpoint.
 
 == Server Types the Scanner Discovers
 
