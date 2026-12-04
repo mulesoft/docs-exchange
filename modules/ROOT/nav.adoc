@@ -80,6 +80,7 @@
 **** xref:adding-azure-apim-mcp-scanner.adoc[]
 **** xref:adding-databricks-mcp-scanner.adoc[]
 **** xref:adding-kong-mcp-server-scanner.adoc[]
+**** xref:adding-microsoft-365-mcp-scanner.adoc[]
 **** xref:adding-snowflake-mcp-scanner.adoc[]
 *** xref:aws-scanners.adoc[]
 *** xref:anthropic-scanners.adoc[]
