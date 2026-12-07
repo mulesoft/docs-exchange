@@ -44,7 +44,7 @@ Make sure that you have:
 |Canada |NA
 |===
 +
-[CONFIRM: remaining region names in the dropdown, and the pod behind each region]
+
 * A role on the IICS account that has the privileges in <<configure-privileges>>.
 
 [[configure-privileges]]
@@ -78,7 +78,7 @@ To grant the privileges:
 . Assign the role that has the privileges in the previous table. Make sure that the Role asset is set to Read.
 . Save your changes.
 
-For more information, see the https://docs.informatica.com/[Informatica documentation^]. [CONFIRM: link to the CDGC administration topic]
+For more information, see the https://docs.informatica.com/[Informatica documentation^]. 
 
 == Add a Scanner for Informatica CDGC
 
@@ -101,7 +101,7 @@ For more information, see the https://docs.informatica.com/[Informatica document
 |*Field* |*Value*
 |*Provider* |Select *Informatica*.
 |*Platform* |Select *Informatica CDGC*. 
-|*Service Type* |*Data* is selected by default. [CONFIRM: service type label and whether it's preselected]
+|*Service Type* |*Data* is selected by default. 
 |*Authentication Method* |*Username and Password* is selected by default. 
 |*Region* |Select the region where your IICS organization is hosted, such as *North America (NA pod)*.
 |*Username* |Enter the IICS username.
