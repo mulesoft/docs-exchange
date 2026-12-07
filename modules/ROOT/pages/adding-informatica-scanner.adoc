@@ -3,7 +3,7 @@ ifndef::env-site,env-github[]
 include::_attributes.adoc[]
 endif::[]
 
-Add a scanner to discover, import, and sync data services from Informatica Cloud Data Governance and Catalog (CDGC). You add the scanner in Exchange and view the imported data services in the enhanced MuleSoft experience from the *Data* catalog. Then you can govern the data services and use them in other applications.
+Add a scanner to discover, import, and sync data services from Informatica Cloud Data Governance and Catalog (CDGC). You add the scanner in Exchange and view the imported data assets in the enhanced MuleSoft experience from the *Data* catalog. Then you can govern the data services and use them in other applications.
 
 The Informatica CDGC scanner imports data services from the catalog sources that are registered in CDGC. 
 
