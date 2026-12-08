@@ -32,10 +32,13 @@ Agent listing is project-specific:
 
 +
 For more information, see the https://learn.microsoft.com/en-us/azure/ai-foundry/[Microsoft Foundry documentation].
+* Optional: Azure AI Search access
++
+To publish the Azure AI Search index name for agents that use a Foundry IQ knowledge base, grant the scanner read-only access to your Azure AI Search service. See <<publish-index-name>>.
 
 == Add a Scanner for Microsoft Foundry
 
-. Verify that you are in the business group where you want to add the scanner.
+. Verify that you're in the business group where you want to add the scanner.
 . From the sidebar in Exchange, click *Scanners*.
 . Enter a name for the scanner.
 . In *Scanner Run Configuration*, complete these fields or options:
@@ -55,10 +58,10 @@ For more information, see the https://learn.microsoft.com/en-us/azure/ai-foundry
 |*Provider* |Select *Azure AI Foundry*.
 |*Asset Type* |Only agents are supported.
 |*Authentication Method* |Select *OAuth 2 Client Credentials*.
-|*Tenant ID* |Enter the application ID.
-|*Client ID* |Enter the directory ID.
+|*Tenant ID* |Enter the directory ID.
+|*Client ID* |Enter the application ID.
 |*Client Secret* |Enter the client secret.
-|*Project Endpoints* |Enter the project endpoint URLs separated by commas. Confirm you are using the public endpoint, not a private or VNet-restricted endpoint. If the connection fails, verify your endpoint type matches your network configuration, as private endpoints may not be accessible to the scanner running on AWS infrastructure.
+|*Project Endpoints* |Enter the project endpoint URLs separated by commas. Confirm you're using the public endpoint, not a private or VNet-restricted endpoint. If the connection fails, verify your endpoint type matches your network configuration, as private endpoints may not be accessible to the scanner running on AWS infrastructure.
 |===
 
 . Click *Test Connection*.
@@ -69,6 +72,60 @@ If the connection fails, review the *Connection Configuration* settings. Update 
 .. Select *Advanced Settings* and turn on *Send Email Notifications*.
 .. Enter an email address.
 . Click *Add Scanner*.
+
+[[publish-index-name]]
+== Publish the Azure AI Search Index Name
+
+This setup is optional. For agents that use a Foundry IQ knowledge base, the scanner can publish the name of the underlying Azure AI Search index as `index_name` in the agent's Foundry IQ metadata. Without this setup, the scan succeeds, but the scanner publishes only the knowledge base name and logs a warning.
+
+Complete this one-time setup for each Azure AI Search service.
+
+. Set API access control:
+.. In the Azure portal, open the Azure AI Search service and go to *Settings* > *Keys*.
+.. Set *API access control* to *Both* or *Role-based access control*.
++
+The default, *API keys*, rejects the scanner's Microsoft Entra token with a 403 error. The Contributor role on the service is enough to change this setting.
+. Create a custom role with only these actions:
++
+* `Microsoft.Search/searchServices/read`
+* `Microsoft.Search/searchServices/knowledgeBases/read`
+* `Microsoft.Search/searchServices/knowledgeSources/read`
+
++
+Set the assignable scope to the subscription or resource group that contains the Search service. The built-in Search Service Contributor role also works, but it grants more access than needed. The Search Index Data Reader role isn't sufficient because it covers querying documents, not reading object definitions.
+. On the Search service, go to *Access control (IAM)* and click *Add role assignment*.
+. Assign the custom role to the app registration whose client ID you entered in the Azure AI Foundry connection.
++
+Creating and assigning roles requires the Owner, User Access Administrator, or Role Based Access Control Administrator role. Role changes can take up to 10 minutes to take effect.
+
+[NOTE]
+====
+* The custom role is read-only. It doesn't allow writes, admin keys, or access to documents.
+* The scanner supports only Azure AI Search services in the Azure public cloud (`*.search.windows.net`), and it skips services it can't reach, for example services behind a private endpoint.
+====
+
+=== Verify the Index Name
+
+After a scan, if you have a knowledge base in the agent, check that the agent's metadata includes `extensions.foundry_iq[0].index_name`. If the field is missing, check the scanner log for a warning that names the Search service:
+
+[%header,cols="2,3,3"]
+|===
+|Log |Cause |Resolution
+
+|`rejected the credential (status 401 or 403)`
+|*API access control* is still set to *API keys*, or the app registration cannot read knowledge bases and knowledge sources.
+|Set *API access control* to *Both* or *Role-based access control*. Then confirm that the custom role is assigned to the app registration on the Search service.
+
+|`is not visible to the credential in Azure Resource Graph`
+|The custom role is missing `Microsoft.Search/searchServices/read`, or the Search service is in a different tenant than the scanner.
+|Add the action to the custom role and confirm the assignment is on the Search service. Use a Search service in the scanner's tenant.
+
+|`Azure Resource Graph rejected the credential`
+|The app registration cannot query Azure Resource Graph.
+|Confirm that the custom role is assigned to the app registration, and then scan again.
+|===
+
+If the log has no warning, the knowledge base might use several indexes. The scanner publishes `index_name` only when the sources of a knowledge base use exactly one distinct index. If the sources use several indexes, or the scanner can't read a source, the scanner omits the field.
 
 == See Also
 
