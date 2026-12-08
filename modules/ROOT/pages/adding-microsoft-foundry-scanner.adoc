@@ -38,7 +38,7 @@ To publish the Azure AI Search index name for agents that use a Foundry IQ knowl
 
 == Add a Scanner for Microsoft Foundry
 
-. Verify that you are in the business group where you want to add the scanner.
+. Verify that you're in the business group where you want to add the scanner.
 . From the sidebar in Exchange, click *Scanners*.
 . Enter a name for the scanner.
 . In *Scanner Run Configuration*, complete these fields or options:
@@ -58,10 +58,10 @@ To publish the Azure AI Search index name for agents that use a Foundry IQ knowl
 |*Provider* |Select *Azure AI Foundry*.
 |*Asset Type* |Only agents are supported.
 |*Authentication Method* |Select *OAuth 2 Client Credentials*.
-|*Tenant ID* |Enter the application ID.
-|*Client ID* |Enter the directory ID.
+|*Tenant ID* |Enter the directory ID.
+|*Client ID* |Enter the application ID.
 |*Client Secret* |Enter the client secret.
-|*Project Endpoints* |Enter the project endpoint URLs separated by commas. Confirm you are using the public endpoint, not a private or VNet-restricted endpoint. If the connection fails, verify your endpoint type matches your network configuration, as private endpoints may not be accessible to the scanner running on AWS infrastructure.
+|*Project Endpoints* |Enter the project endpoint URLs separated by commas. Confirm you're using the public endpoint, not a private or VNet-restricted endpoint. If the connection fails, verify your endpoint type matches your network configuration, as private endpoints may not be accessible to the scanner running on AWS infrastructure.
 |===
 
 . Click *Test Connection*.
