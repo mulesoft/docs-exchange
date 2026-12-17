@@ -1,4 +1,4 @@
-= Adding a Scanner for Microsoft Copilot Studio MCP Servers
+= Adding a Scanner for Microsoft Copilot Studio MCP Server
 ifndef::env-site,env-github[]
 include::_attributes.adoc[]
 endif::[]
@@ -9,7 +9,7 @@ The scanner reads metadata only. It does not run the tools of the discovered MCP
 
 [NOTE]
 ====
-The Microsoft Copilot Studio MCP scanner counts toward the service capacity limit of 20,000 services.
+The Microsoft Copilot Studio MCP scanner counts toward the service capacity limit of 20,000 services. The *Scanners* page shows the capacity your organization has used.
 ====
 
 == Before You Begin
@@ -43,7 +43,7 @@ Connection references link custom MCP tools to their MCP server, and connector d
 +
 To import the environment name and type and the endpoints of custom connectors that are outside a solution, register the application as a Power Platform management application. If you don't register the application, the scanner still imports the MCP servers, but the environment shows its ID instead of its name and type, and some MCP servers have no endpoint.
 
-== Configure Microsoft Entra ID and Power Platform
+== High-level Steps to Configure Microsoft Copilot Studio
 
 To configure Microsoft Entra ID and Power Platform before you add a scanner, review these high-level steps. For details, see the https://learn.microsoft.com/en-us/entra/[Microsoft Entra documentation^] and the https://learn.microsoft.com/en-us/microsoft-copilot-studio/[Microsoft Copilot Studio documentation^].
 
@@ -58,7 +58,7 @@ To configure Microsoft Entra ID and Power Platform before you add a scanner, rev
 . Optional: Register the app as a Power Platform management application. A Power Platform administrator completes this step once for each tenant. For details, see https://learn.microsoft.com/en-us/power-platform/admin/powershell-create-service-principal[Creating a service principal application using PowerShell^].
 . Record the environment URL of the Dataverse environment, for example, `https://<org-id>.crm.dynamics.com`.
 
-== Add a Scanner for Microsoft Copilot Studio MCP
+== Add a Scanner for Microsoft Copilot Studio MCP Server
 
 . Verify that you're in the business group where you want to add the scanner.
 . From the sidebar in Exchange, click *Scanners*.
@@ -69,7 +69,7 @@ To configure Microsoft Entra ID and Power Platform before you add a scanner, rev
 |===
 |*Field/Option* |*Value*
 |*Run Schedule* |Select a frequency and time.
-|*Sync Review* |Select an option: *Ask to review* or *Auto-resolve*.
+|*Sync Review* |Select an option: *Auto-resolve* or *Ask to review*.
 |===
 . From *Connection Configuration*, complete these fields:
 +
@@ -77,7 +77,7 @@ To configure Microsoft Entra ID and Power Platform before you add a scanner, rev
 |===
 |*Field* |*Value*
 |*Provider* |Select *Microsoft*.
-|*Platform* |Select *Microsoft Copilot Studio MCP*.
+|*Platform* |Select *Copilot Studio MCP*.
 |*Service Type* |*MCPs* is set automatically.
 |*Authentication Method* |*OAuth* is set automatically.
 |*Tenant ID* |Enter the tenant ID.
@@ -85,7 +85,7 @@ To configure Microsoft Entra ID and Power Platform before you add a scanner, rev
 |*Client Secret* |Enter the client secret.
 |*Environment URL* |Enter the Dataverse environment URL, for example, `https://<org-id>.crm.dynamics.com`.
 |===
-. Click *Test connection*.
+. Click *Test Connection*.
 +
 If the connection fails, review the *Connection Configuration* settings. Update the settings, and then test the connection again.
 . To send email notifications:
@@ -129,6 +129,7 @@ The tools status shows how the tool listing went:
 
 The scanner never imports credentials.
 
+[[gateway-mcp-servers]]
 == Microsoft 365 Gateway MCP Servers
 
 Microsoft provides first-party gateway MCP servers, such as Work IQ, through these connectors: `shared_workiqmcp`, `shared_a365memcp`, and `shared_a365copilotchatmcp`.
@@ -139,13 +140,22 @@ If you add, pause, or remove the Microsoft 365 MCP scanner, ownership of these s
 
 A custom MCP server that appears in the Microsoft 365 catalog and is also attached to a Copilot Studio agent through a custom connector can appear twice in Exchange, once for each scanner.
 
-== Scan Behavior
+== Rescanning Behavior
 
 * A complete scan removes MCP servers that no longer appear in the environment.
 * If the scanner reaches a limit of 10,000 attachments or 500 pages of agents, or can't read an attachment, the scan is partial. A partial scan doesn't remove any MCP servers.
 * If the application user can't read the `connectionreference` table, the scanner imports the MCP servers that use a connector directly, skips the custom MCP servers, and marks the scan partial. Grant read access to the table, and then run the scanner again.
 * If Microsoft throttles requests, the scanner honors the `Retry-After` value and retries transient errors.
 * When you add the scanner, the first scan replaces any MCP servers that were imported earlier with one asset for each connector.
+
+== Troubleshooting
+
+If *Test Connection* returns an error, verify that:
+
+* The application user has `Read` permission on the `bot`, `botcomponent`, `connectionreference`, `connector`, and `systemuser` tables in the environment.
+* The environment URL is a Dataverse URL in the format `https://<org-id>.crm.dynamics.com`.
+
+If the environment shows its ID instead of its name and type, register the application as a Power Platform management application, and then run the scanner again.
 
 == See Also
 

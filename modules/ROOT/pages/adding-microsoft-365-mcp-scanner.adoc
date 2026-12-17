@@ -9,7 +9,7 @@ The scanner reads metadata only. It does not call the discovered MCP servers or 
 
 [NOTE]
 ====
-The Microsoft 365 MCP scanner is in Preview, and it counts toward the service capacity limit of 20,000 services.
+The Microsoft 365 MCP scanner is in Preview, and it counts toward the service capacity limit of 20,000 services. The *Scanners* page shows the capacity your organization has used.
 ====
 
 == Before You Begin
@@ -48,7 +48,7 @@ To configure Microsoft Entra ID before you add a scanner, review these high-leve
 ... If you don't have permission, ask your Microsoft Entra administrator to grant consent.
 .. Before you continue, verify that the status of the permission is *Granted for _<tenant_name>_*.
 
-== Add a Scanner for Microsoft 365 MCP
+== Add a Scanner for Microsoft 365 MCP Server
 
 . Verify that you're in the business group where you want to add the scanner.
 . From the sidebar in Exchange, click *Scanners*.
@@ -59,7 +59,7 @@ To configure Microsoft Entra ID before you add a scanner, review these high-leve
 |===
 |*Field/Option* |*Value*
 |*Run Schedule* |Select a frequency and time.
-|*Sync Review* |Select an option: *Ask to review* or *Auto-resolve*.
+|*Sync Review* |Select an option: *Auto-resolve* or *Ask to review*.
 |===
 . From *Connection Configuration*, complete these fields:
 +
@@ -74,7 +74,7 @@ To configure Microsoft Entra ID before you add a scanner, review these high-leve
 |*Client ID* |Enter the client ID.
 |*Client Secret* |Enter the client secret.
 |===
-. Click *Test connection*.
+. Click *Test Connection*.
 +
 If the connection fails, review the *Connection Configuration* settings. Update the settings, and then test the connection again.
 . To send email notifications:
@@ -110,8 +110,6 @@ The scanner never imports vault references or credentials. The scanner imports o
 
 By default, the scanner discovers first-party (such as the Work IQ servers) and sideloaded (custom) MCP servers. The catalog lists every MCP server available to your tenant, so expect more than a hundred assets in a typical tenant.
 
-If you also use the Copilot Studio MCP scanner for the same tenant, it leaves the Agent 365 gateway servers to this scanner, so the same server doesn't appear twice in Exchange.
-
 Optionally, you can change the scanner behavior through the API by using these settings. Editing the scanner in Exchange keeps the values you set through the API.
 
 [%header,cols="1,4"]
@@ -124,17 +122,22 @@ Optionally, you can change the scanner behavior through the API by using these s
 
 [NOTE]
 ====
-If you use the Copilot Studio MCP scanner for the same tenant, it skips the Agent 365 gateway servers only while this scanner has an active configuration for that tenant that includes `firstParty` servers and has no `serverIds` filter. If you add, pause, or remove this scanner, or remove `firstParty` from `packageTypes`, ownership of those servers moves to the other scanner. Servers the previous owner imported are removed on its next complete scan and imported again by the new owner.
-
-A sideloaded server that is also attached to a Copilot Studio agent can still appear twice.
+If you also use the Copilot Studio MCP scanner for the same tenant, this scanner owns the Agent 365 gateway servers while it has an active configuration that includes `firstParty` servers and has no `serverIds` filter. For details, see xref:adding-microsoft-copilot-studio-mcp-scanner.adoc#gateway-mcp-servers[Microsoft 365 Gateway MCP Servers].
 ====
 
-== Scan Behavior
+== Rescanning Behavior
 
 * A complete scan removes servers that no longer appear in the catalog.
 * If the scanner reaches a limit of 10,000 servers or 500 pages, or can't read a package or element, the scan is partial. A partial scan does not remove any servers.
 * If you narrow `packageTypes` or `serverIds` for an existing scanner, the next complete scan removes the excluded servers.
 * If Microsoft Graph throttles requests, the scanner honors the `Retry-After` value and retries transient errors.
+
+== Troubleshooting
+
+If *Test Connection* returns an error, verify that:
+
+* The tenant has a Microsoft Agent 365 license.
+* An admin granted consent for the `CopilotPackages.Read.All` permission.
 
 == See Also
 
