@@ -52,6 +52,7 @@ To configure Microsoft Entra ID before you add a scanner, review these high-leve
 
 . Verify that you're in the business group where you want to add the scanner.
 . From the sidebar in Exchange, click *Scanners*.
+. Click *Add Scanner*.
 . Enter a name for the scanner. Optionally, enter a description.
 . From *Scanner Run Configuration*, complete these fields or options:
 +
