@@ -1,0 +1,167 @@
+= Adding a Scanner for Microsoft Copilot Studio MCP Server
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+
+Add a scanner to discover, import, and sync MCP servers from Microsoft Copilot Studio into Exchange. The scanner imports the MCP servers that are attached to published Copilot Studio agents in one Microsoft Dataverse environment. Then you can govern the MCP servers and consume them in other applications.
+
+The scanner reads metadata only. It does not run the tools of the discovered MCP servers.
+
+[NOTE]
+====
+The Microsoft Copilot Studio MCP scanner counts toward the service capacity limit of 20,000 services. The *Scanners* page shows the capacity your organization has used.
+====
+
+== Before You Begin
+
+Before you add the scanner, make sure you have these accounts, permissions, and values so the scanner can access and list MCP servers:
+
+* Prerequisites:
+** A Microsoft Copilot Studio environment with at least one published agent that has an MCP server attached.
+** A Microsoft Entra app registration to generate the necessary credentials. The scanner supports client-credentials OAuth only.
+** Exchange Administrator permission
+
+* Required configuration values:
+** Tenant ID (Directory ID)
+** Client ID (Application ID)
+** Client secret
+** Environment URL of the Dataverse environment to scan, in the format `https://<org-id>.crm.dynamics.com`
+
+* Required permissions and roles:
++
+Add the registered application as an Application User in the Power Platform admin center, and assign it a Dataverse security role that has `Read` permission on these tables:
++
+** `bot`
+** `botcomponent`
+** `connectionreference`
+** `connector`
+** `systemuser`
++
+Connection references link custom MCP tools to their MCP server, and connector definitions hold the MCP server endpoints.
+
+* Optional permissions:
++
+To import the environment name and type and the endpoints of custom connectors that are outside a solution, register the application as a Power Platform management application. If you don't register the application, the scanner still imports the MCP servers, but the environment shows its ID instead of its name and type, and some MCP servers have no endpoint.
+
+== Configure Microsoft Copilot Studio
+
+To configure Microsoft Entra ID and Power Platform before you add a scanner, review these high-level steps. For details, see the https://learn.microsoft.com/en-us/entra/[Microsoft Entra documentation^] and the https://learn.microsoft.com/en-us/microsoft-copilot-studio/[Microsoft Copilot Studio documentation^].
+
+. Create an app registration:
+.. In the https://entra.microsoft.com/[Microsoft Entra admin center^], click *App registrations*, and then register a new single-tenant application. You don't need a redirect URI.
+.. Create a client secret and copy the *Value*, not the *Secret ID*.
+.. Record the tenant ID, client ID, and client secret. You need these values when you add the scanner in Exchange.
+. Create a security role and an application user:
+.. In the https://admin.powerplatform.microsoft.com/[Power Platform admin center^], click *Environments*, and then click the environment that you want to scan.
+.. Create a custom security role that has `Read` permission with *Organization* access on the `bot`, `botcomponent`, `connectionreference`, `connector`, and `systemuser` tables.
+.. Click *Application users*, add the app that you registered, select the business unit, and assign it the security role.
+. Optional: Register the app as a Power Platform management application. A Power Platform administrator completes this step once for each tenant. For details, see https://learn.microsoft.com/en-us/power-platform/admin/powershell-create-service-principal[Creating a service principal application using PowerShell^].
+. Record the environment URL of the Dataverse environment, for example, `https://<org-id>.crm.dynamics.com`.
+
+== Add a Scanner for Microsoft Copilot Studio MCP Server
+
+. Verify that you're in the business group where you want to add the scanner.
+. From the sidebar in Exchange, click *Scanners*.
+. Click *Add Scanner*.
+. Enter a name for the scanner. Optionally, enter a description.
+. From *Scanner Run Configuration*, complete these fields or options:
++
+[%header,cols="1,4"]
+|===
+|*Field/Option* |*Value*
+|*Run Schedule* |Select a frequency and time.
+|*Sync Review* |Select an option: *Auto-resolve* or *Ask to review*.
+|===
+. From *Connection Configuration*, complete these fields:
++
+[%header,cols="1,4"]
+|===
+|*Field* |*Value*
+|*Provider* |Select *Microsoft*.
+|*Platform* |Select *Copilot Studio MCP*.
+|*Service Type* |*MCPs* is set automatically.
+|*Authentication Method* |*OAuth* is set automatically.
+|*Tenant ID* |Enter the tenant ID.
+|*Client ID* |Enter the client ID.
+|*Client Secret* |Enter the client secret.
+|*Environment URL* |Enter the Dataverse environment URL, for example, `https://<org-id>.crm.dynamics.com`.
+|===
+. Click *Test Connection*.
++
+If the connection fails, review the *Connection Configuration* settings. Update the settings, and then test the connection again.
+. To send email notifications:
++
+.. Select *Advanced Settings* and turn on *Send Email Notifications*.
+.. Enter an email address.
+. Click *Add Scanner*.
+
+Each scanner scans one Dataverse environment. To scan more environments, add a scanner for each environment.
+
+== Information the Scanner Imports
+
+The scanner discovers the MCP servers that are attached to published Copilot Studio agents in the environment. The scanner doesn't discover MCP servers that are attached only to unpublished agents.
+
+The scanner groups attachments by Power Platform connector. It creates one asset for each connector in an environment, even if several agents use the same connector. The name and description of the asset come from the attachment with the lowest component ID.
+
+For each MCP server it discovers, the scanner imports this information when the information is available:
+
+* Name
+* Description
+* Connector name and ID
+* The number of attachments, and for up to 100 attachments, the agent name and ID, component ID, form, operation ID, and authentication mode
+* Endpoint URL and authentication type
+* Tools and their schemas
+* Tools status
+* Environment name and type
+
+The scanner imports the endpoint and tools only when it can find them. If it can't, the scanner still imports the MCP server without them, and the scan doesn't fail.
+
+The tools status shows how the tool listing went:
+
+[%header,cols="1,4"]
+|===
+|*Tools Status* |*Description*
+|`listed` |The MCP server returned all of its tools, or it declares no tools.
+|`incomplete` |The listing stopped before the end, because the MCP server has more than 500 tools or 5 pages of tools. The scanner imports the tools it read.
+|`requires_auth` |The connector requires authentication, or the MCP server rejected the request. The scanner doesn't send credentials to the MCP server, so the MCP server has no tools in Exchange.
+|`refused` |The scanner doesn't contact the endpoint because it fails the scanner's security checks.
+|`failed` |The scanner couldn't reach the MCP server, the request timed out, or the endpoint didn't answer as an MCP server.
+|===
+
+The scanner never imports credentials.
+
+[[gateway-mcp-servers]]
+== Microsoft 365 Gateway MCP Servers
+
+Microsoft provides first-party gateway MCP servers, such as Work IQ, through these connectors: `shared_workiqmcp`, `shared_a365memcp`, and `shared_a365copilotchatmcp`.
+
+If you also use the xref:adding-microsoft-365-mcp-scanner.adoc[Microsoft 365 MCP scanner] for the same tenant, the Microsoft 365 MCP scanner owns these servers, and the Copilot Studio MCP scanner skips them, so the same server doesn't appear twice in Exchange. The Copilot Studio MCP scanner skips them only while the Microsoft 365 MCP scanner has an active configuration for the same tenant. In that configuration, `packageTypes` includes `firstParty` and no `serverIds` filter is set.
+
+If you add, pause, or remove the Microsoft 365 MCP scanner, the Copilot Studio MCP scanner checks ownership of these servers at the start of its next scan. During the transition, you might see duplicate or missing servers. A paused scanner might not complete the scan that removes its existing servers, so cleanup isn't guaranteed.
+
+A custom MCP server that appears in the Microsoft 365 catalog and is also attached to a Copilot Studio agent through a custom connector can appear twice in Exchange, once for each scanner.
+
+== Rescanning Behavior
+
+* A complete scan removes MCP servers that no longer appear in the environment.
+* If the scanner reaches a limit of 10,000 attachments or 500 pages of agents, or can't read an attachment, the scan is partial. A partial scan doesn't remove any MCP servers.
+* If the application user can't read the `connectionreference` table, the scanner imports the MCP servers that use a connector directly, skips the custom MCP servers, and marks the scan partial. Grant read access to the table, and then run the scanner again.
+* If Microsoft throttles requests, the scanner honors the `Retry-After` value and retries transient errors.
+* For existing scanner configurations that imported one asset for each attachment, the first complete scan after this update replaces those assets with one asset for each connector. A partial scan doesn't replace them.
+
+== Troubleshooting
+
+If *Test Connection* returns an error, verify that:
+
+* The application user has `Read` permission on the `bot`, `botcomponent`, `connectionreference`, `connector`, and `systemuser` tables in the environment.
+* The environment URL is a Dataverse URL in the format `https://<org-id>.crm.dynamics.com`.
+
+If the environment shows its ID instead of its name and type, register the application as a Power Platform management application, and then run the scanner again.
+
+== See Also
+
+* xref:microsoft-scanners.adoc[Microsoft scanners]
+* xref:mcp-scanners.adoc[MCP scanners]
+* xref:adding-microsoft-365-mcp-scanner.adoc[]
+* xref:discovering-and-importing-external-agents.adoc[Discovering and Cataloging External Assets with Scanners]
+* xref:managing-scanners.adoc[Managing Scanners]
