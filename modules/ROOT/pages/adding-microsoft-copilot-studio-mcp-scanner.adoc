@@ -43,7 +43,7 @@ Connection references link custom MCP tools to their MCP server, and connector d
 +
 To import the environment name and type and the endpoints of custom connectors that are outside a solution, register the application as a Power Platform management application. If you don't register the application, the scanner still imports the MCP servers, but the environment shows its ID instead of its name and type, and some MCP servers have no endpoint.
 
-== High-level Steps to Configure Microsoft Copilot Studio
+== Configure Microsoft Copilot Studio
 
 To configure Microsoft Entra ID and Power Platform before you add a scanner, review these high-level steps. For details, see the https://learn.microsoft.com/en-us/entra/[Microsoft Entra documentation^] and the https://learn.microsoft.com/en-us/microsoft-copilot-studio/[Microsoft Copilot Studio documentation^].
 
