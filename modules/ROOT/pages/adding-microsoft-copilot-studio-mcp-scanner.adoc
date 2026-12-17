@@ -137,7 +137,7 @@ Microsoft provides first-party gateway MCP servers, such as Work IQ, through the
 
 If you also use the xref:adding-microsoft-365-mcp-scanner.adoc[Microsoft 365 MCP scanner] for the same tenant, the Microsoft 365 MCP scanner owns these servers, and the Copilot Studio MCP scanner skips them, so the same server doesn't appear twice in Exchange. The Copilot Studio MCP scanner skips them only while the Microsoft 365 MCP scanner has an active configuration for the same tenant. In that configuration, `packageTypes` includes `firstParty` and no `serverIds` filter is set.
 
-If you add, pause, or remove the Microsoft 365 MCP scanner, ownership of these servers moves to the other scanner on its next run. The previous owner removes the servers it imported on its next complete scan, and the new owner imports them. Until then, a server can be missing from Exchange.
+If you add, pause, or remove the Microsoft 365 MCP scanner, the Copilot Studio MCP scanner checks ownership of these servers at the start of its next scan. During the transition, you might see duplicate or missing servers. A paused scanner might not complete the scan that removes its existing servers, so cleanup isn't guaranteed.
 
 A custom MCP server that appears in the Microsoft 365 catalog and is also attached to a Copilot Studio agent through a custom connector can appear twice in Exchange, once for each scanner.
 
