@@ -25,7 +25,7 @@ Before you add the scanner, make sure you have these accounts, permissions, and 
 ** Tenant ID (Directory ID)
 ** Client ID (Application ID)
 ** Client secret
-** Environment URL of the Dataverse environment to scan, in the format `\https://<org-id>.crm.dynamics.com`
+** Environment URL of the Dataverse environment to scan, in the format `https://<org-id>.crm.dynamics.com`
 
 * Required permissions and roles:
 +
@@ -56,7 +56,7 @@ To configure Microsoft Entra ID and Power Platform before you add a scanner, rev
 .. Create a custom security role that has `Read` permission with *Organization* access on the `bot`, `botcomponent`, `connectionreference`, `connector`, and `systemuser` tables.
 .. Click *Application users*, add the app that you registered, select the business unit, and assign it the security role.
 . Optional: Register the app as a Power Platform management application. A Power Platform administrator completes this step once for each tenant. For details, see https://learn.microsoft.com/en-us/power-platform/admin/powershell-create-service-principal[Creating a service principal application using PowerShell^].
-. Record the environment URL of the Dataverse environment, for example, `\https://<org-id>.crm.dynamics.com`.
+. Record the environment URL of the Dataverse environment, for example, `https://<org-id>.crm.dynamics.com`.
 
 == Add a Scanner for Microsoft Copilot Studio MCP
 
@@ -83,7 +83,7 @@ To configure Microsoft Entra ID and Power Platform before you add a scanner, rev
 |*Tenant ID* |Enter the tenant ID.
 |*Client ID* |Enter the client ID.
 |*Client Secret* |Enter the client secret.
-|*Environment URL* |Enter the Dataverse environment URL, for example, `\https://<org-id>.crm.dynamics.com`.
+|*Environment URL* |Enter the Dataverse environment URL, for example, `https://<org-id>.crm.dynamics.com`.
 |===
 . Click *Test connection*.
 +
@@ -119,7 +119,7 @@ The tools status shows how the tool listing went:
 
 [%header,cols="1,4"]
 |===
-|*Tools Status* |*Meaning*
+|*Tools Status* |*Description*
 |`listed` |The MCP server returned all of its tools, or it declares no tools.
 |`incomplete` |The listing stopped before the end, because the MCP server has more than 500 tools or 5 pages of tools. The scanner imports the tools it read.
 |`requires_auth` |The connector requires authentication, or the MCP server rejected the request. The scanner doesn't send credentials to the MCP server, so the MCP server has no tools in Exchange.
@@ -133,7 +133,7 @@ The scanner never imports credentials.
 
 Microsoft provides first-party gateway MCP servers, such as Work IQ, through these connectors: `shared_workiqmcp`, `shared_a365memcp`, and `shared_a365copilotchatmcp`.
 
-If you also use the xref:adding-microsoft-365-mcp-scanner.adoc[Microsoft 365 MCP scanner] for the same tenant, the Microsoft 365 MCP scanner owns these servers, and the Copilot Studio MCP scanner skips them, so the same server doesn't appear twice in Exchange. The Copilot Studio MCP scanner skips them only while the Microsoft 365 MCP scanner has an active configuration for the same tenant that includes `firstParty` servers and has no `serverIds` filter.
+If you also use the xref:adding-microsoft-365-mcp-scanner.adoc[Microsoft 365 MCP scanner] for the same tenant, the Microsoft 365 MCP scanner owns these servers, and the Copilot Studio MCP scanner skips them, so the same server doesn't appear twice in Exchange. The Copilot Studio MCP scanner skips them only while the Microsoft 365 MCP scanner has an active configuration for the same tenant. In that configuration, `packageTypes` includes `firstParty` and no `serverIds` filter is set.
 
 If you add, pause, or remove the Microsoft 365 MCP scanner, ownership of these servers moves to the other scanner on its next run. The previous owner removes the servers it imported on its next complete scan, and the new owner imports them. Until then, a server can be missing from Exchange.
 
