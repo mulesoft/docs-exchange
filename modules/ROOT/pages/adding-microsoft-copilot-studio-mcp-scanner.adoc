@@ -147,7 +147,7 @@ A custom MCP server that appears in the Microsoft 365 catalog and is also attach
 * If the scanner reaches a limit of 10,000 attachments or 500 pages of agents, or can't read an attachment, the scan is partial. A partial scan doesn't remove any MCP servers.
 * If the application user can't read the `connectionreference` table, the scanner imports the MCP servers that use a connector directly, skips the custom MCP servers, and marks the scan partial. Grant read access to the table, and then run the scanner again.
 * If Microsoft throttles requests, the scanner honors the `Retry-After` value and retries transient errors.
-* When you add the scanner, the first scan replaces any MCP servers that were imported earlier with one asset for each connector.
+* For existing scanner configurations that imported one asset for each attachment, the first complete scan after this update replaces those assets with one asset for each connector. A partial scan doesn't replace them.
 
 == Troubleshooting
 
