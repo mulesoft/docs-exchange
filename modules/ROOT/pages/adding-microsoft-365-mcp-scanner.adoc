@@ -129,7 +129,7 @@ If you also use the Copilot Studio MCP scanner for the same tenant, this scanner
 == Rescanning Behavior
 
 * A complete scan removes servers that no longer appear in the catalog.
-* If the scanner reaches a limit of 10,000 servers or 500 pages, or can't read a package or element, the scan is partial. A partial scan does not remove any servers.
+* If the scanner reaches the configured asset limit (20,000 by default) or 500 pages, or can't read a package or element, the scan is partial. A partial scan does not remove any servers.
 * If you narrow `packageTypes` or `serverIds` for an existing scanner, the next complete scan removes the excluded servers.
 * If Microsoft Graph throttles requests, the scanner honors the `Retry-After` value and retries transient errors.
 
