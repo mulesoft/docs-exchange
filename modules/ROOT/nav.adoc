@@ -81,6 +81,7 @@
 **** xref:adding-databricks-mcp-scanner.adoc[]
 **** xref:adding-kong-mcp-server-scanner.adoc[]
 **** xref:adding-microsoft-365-mcp-scanner.adoc[]
+**** xref:adding-microsoft-copilot-studio-mcp-scanner.adoc[]
 **** xref:adding-snowflake-mcp-scanner.adoc[]
 *** xref:aws-scanners.adoc[]
 *** xref:anthropic-scanners.adoc[]

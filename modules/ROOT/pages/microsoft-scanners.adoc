@@ -19,6 +19,7 @@ When your organization uses Microsoft Azure, Microsoft 365 Copilot, Copilot Stud
 
 * xref:adding-azure-apim-mcp-scanner.adoc[Add a scanner for Azure API Management MCP Server]
 * xref:adding-microsoft-365-mcp-scanner.adoc[]
+* xref:adding-microsoft-copilot-studio-mcp-scanner.adoc[]
 
 == Before You Begin Adding a Scanner
 
